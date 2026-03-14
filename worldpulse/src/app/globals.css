@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --color-bg-dark: #1C1C1A;
+  --color-bg-card: #141412;
+  --color-bg-surface: #1E1E1B;
+  --color-bg-light: #F7F5F0;
+  --color-brand-forest: #2D6A4F;
+  --color-brand-jade: #52B788;
+  --color-brand-moss: #E8F4EE;
+  --color-border: #2A2A27;
+  --color-text-primary: #F7F5F0;
+  --color-text-muted: #6B6B67;
+  --color-text-hint: #9B9B97;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes ping-dot {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-ping-dot {
+  animation: ping-dot 1.5s ease-out infinite;
+}
+
+/* Scrollbar custom pour la sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #2A2A27;
+  border-radius: 2px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3A3A37;
+}
+
+/* Mapbox popup override */
+.mapboxgl-popup-content {
+  background: #141412 !important;
+  border: 1px solid #2D6A4F !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5) !important;
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: #2D6A4F !important;
+}
+
+.mapboxgl-popup-close-button {
+  display: none !important;
+}
